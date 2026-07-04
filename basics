@@ -1,0 +1,279 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMxGMhK2CoMACcbrEWn7IXW",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Nithiyaraj-alt/Python_Class/blob/main/basics\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_data = np.array([[0,3],[10,7],[20,9],[30,14],[40,15]])\n",
+        "\n",
+        "my_column_names = ['temprature','activity']\n",
+        "\n",
+        "my_dataframe = pd.DataFrame(data=my_data,columns=my_column_names)\n",
+        "\n",
+        "my_dataframe[\"adjusted\"]=my_dataframe[\"activity\"]+2\n",
+        "\n",
+        "print(my_dataframe)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Zo58bQtwoZQr",
+        "outputId": "500258fe-5317-4606-c644-e578add512f0"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "   temprature  activity  adjusted\n",
+            "0           0         3         5\n",
+            "1          10         7         9\n",
+            "2          20         9        11\n",
+            "3          30        14        16\n",
+            "4          40        15        17\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 17,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "aaYWiVFkoXyK",
+        "outputId": "3b595ad3-bc71-41b5-e534-a8a52bbd9302"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Row #0,#1,#2:\n",
+            "   temprature  activity  adjusted\n",
+            "0           0         3         5\n",
+            "1          10         7         9\n",
+            "2          20         9        11 \n",
+            "\n",
+            "Row #2:\n",
+            "   temprature  activity  adjusted\n",
+            "2          20         9        11 \n",
+            "\n",
+            "Row #1, #2 and #3:\n",
+            "   temprature  activity  adjusted\n",
+            "1          10         7         9\n",
+            "2          20         9        11 \n",
+            "\n",
+            "Column 'tempratur':\n",
+            "0     0\n",
+            "1    10\n",
+            "2    20\n",
+            "3    30\n",
+            "4    40\n",
+            "Name: temprature, dtype: int64\n"
+          ]
+        }
+      ],
+      "source": [
+        "print(\"Row #0,#1,#2:\")\n",
+        "print(my_dataframe.head(3),'\\n')\n",
+        "\n",
+        "print(\"Row #2:\")\n",
+        "print(my_dataframe.iloc[[2]],'\\n')\n",
+        "\n",
+        "print(\"Row #1, #2 and #3:\")\n",
+        "print(my_dataframe[1:3],'\\n')\n",
+        "\n",
+        "print(\"Column 'tempratur':\")\n",
+        "print(my_dataframe['temprature'])"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "word = \"Python\"\n",
+        "\n",
+        "count= 0\n",
+        "\n",
+        "for char in word.lower():\n",
+        "  if char in \"aeiou\":\n",
+        "    count+=1\n",
+        "    print(\"Number of vowels:\",count)\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "A2BDRdFYu9Uz",
+        "outputId": "9d06e3e4-bdff-4879-93d4-8d85d49c7dd1"
+      },
+      "execution_count": 37,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Number of vowels: 1\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "number=[1,2,2,3,4,4,5]\n",
+        "print((list(set(number))))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wpkvJOuq9stq",
+        "outputId": "d6dcb20d-2f03-4f37-d5f4-f34816bbd227"
+      },
+      "execution_count": 41,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[1, 2, 3, 4, 5]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "text = \"Python\"\n",
+        "#print(text[::-1])\n",
+        "print(\"\".join(reversed(text)))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "XbLZ3ht26rAD",
+        "outputId": "9d3be364-b8df-4f28-c682-11646afc00da"
+      },
+      "execution_count": 25,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "nohtyP\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "a=1234\n",
+        "print(sum(map(int,str(a))))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "a4k2TQ3n-zUE",
+        "outputId": "84b93cef-251d-4ab0-d2b1-63ba848f897d"
+      },
+      "execution_count": 42,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "10\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "n=23\n",
+        "print(\"even\"if n%2==0 else \"odd\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "lZ0IRP0w_HCo",
+        "outputId": "a263646e-6459-4161-f79a-d293f4f3cb1a"
+      },
+      "execution_count": 44,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "odd\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "num=[1,2,5,3,4,5]\n",
+        "print(sorted(num))\n",
+        "print(num)\n",
+        "num.sort()\n",
+        "print(num)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "shciglYXAIzU",
+        "outputId": "8dcba9eb-69fb-4b61-fdd5-39a3ea7eb2e8"
+      },
+      "execution_count": 52,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[1, 2, 3, 4, 5, 5]\n",
+            "[1, 2, 5, 3, 4, 5]\n",
+            "[1, 2, 3, 4, 5, 5]\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
